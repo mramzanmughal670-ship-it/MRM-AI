@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>MRM AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101827;color:#f4f7fb;font-family:Arial,sans-serif;height:100vh;display:flex;flex-direction:column}
+header{padding:18px 16px;background:#172337;border-bottom:1px solid #29384e;display:flex;align-items:center;gap:12px}
+.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#18a879,#2879d8);display:grid;place-items:center;font-weight:bold;font-size:12px}
+h1{font-size:19px;margin:0}small{color:#9aabc2}.chat{flex:1;overflow:auto;padding:18px 14px;display:flex;flex-direction:column;gap:14px}
+.welcome{text-align:center;margin:auto;max-width:320px;color:#bdc9d9}.welcome h2{color:white}
+.msg{padding:12px 14px;border-radius:16px;max-width:88%;line-height:1.7;white-space:pre-wrap}.user{align-self:flex-start;background:#245b85}.bot{align-self:flex-end;background:#1d2a3d;border:1px solid #30415a}
+form{padding:12px;background:#172337;display:flex;gap:8px;border-top:1px solid #29384e}
+input{flex:1;min-width:0;border:1px solid #34445d;border-radius:14px;background:#0f1928;color:white;padding:14px;font-size:16px;outline:none}
+button{border:0;border-radius:14px;background:#159b72;color:white;padding:0 18px;font-size:15px;font-weight:bold}
+#status{padding:0 16px 8px;color:#91a4bd;font-size:12px}
+</style></head>
+<body>
+<header><div class="logo">MRM</div><div><h1>MRM AI</h1><small>Your Personal AI Assistant</small></div></header>
+<main class="chat" id="chat"><div class="welcome" id="welcome"><h2>السلام علیکم!</h2><p>میں MRM AI ہوں۔ آپ کیا جاننا چاہتے ہیں؟</p></div></main>
+<div id="status">Qwen لوکل سرور: 127.0.0.1:8080</div>
+<form onsubmit="sendMessage(event)"><input id="prompt" placeholder="اپنا پیغام لکھیں..." autocomplete="off"><button type="submit">بھیجیں</button></form>
+<script>
+const chat=document.getElementById('chat');
+function add(text,cls){const d=document.createElement('div');d.className='msg '+cls;d.textContent=text;chat.appendChild(d);chat.scrollTop=chat.scrollHeight;return d}
+function sendMessage(e){e.preventDefault();const el=document.getElementById('prompt');const q=el.value.trim();if(!q)return;document.getElementById('welcome')?.remove();add(q,'user');el.value='';add('سوچ رہا ہوں...','bot').id='pending';if(window.MRM){window.MRM.ask(q)}else{showAnswer('AI کنکشن دستیاب نہیں۔','')}}
+function showAnswer(answer){document.getElementById('pending')?.remove();add(answer,'bot')}
+</script></body></html>
