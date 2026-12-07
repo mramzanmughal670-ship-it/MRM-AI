@@ -1,15 +1,14 @@
+
 package com.mrm.ai
 
 import android.app.Activity
 import android.os.Bundle
 import android.webkit.*
-import android.widget.Toast
 import android.os.Handler
 import android.os.Looper
 import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
-import java.io.OutputStreamWriter
 import java.util.concurrent.Executors
 
 class MainActivity : Activity() {
@@ -17,13 +16,18 @@ class MainActivity : Activity() {
     private val worker = Executors.newSingleThreadExecutor()
     private val main = Handler(Looper.getMainLooper())
 
+    private val cloudflareUrl =
+        "https://mrmaiserver.mughalmuhammadramzan47.workers.dev"
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
         web = WebView(this)
         web.settings.javaScriptEnabled = true
         web.settings.domStorageEnabled = true
         web.addJavascriptInterface(AIBridge(), "MRM")
         web.webViewClient = WebViewClient()
+
         setContentView(web)
         web.loadUrl("file:///android_asset/index.html")
     }
@@ -32,28 +36,69 @@ class MainActivity : Activity() {
         @JavascriptInterface
         fun ask(message: String) {
             worker.execute {
-                var answer = "AI سرور سے رابطہ نہیں ہو سکا۔ پہلے Termux میں Qwen سرور پورٹ 8080 پر چلائیں۔"
+                var answer = "Cloudflare AI سرور سے رابطہ نہیں ہو سکا۔"
+
+                var conn: HttpURLConnection? = null
+
                 try {
-                    val conn = (URL("http://127.0.0.1:8080/v1/chat/completions").openConnection() as HttpURLConnection)
+                    conn = (URL(cloudflareUrl).openConnection()
+                        as HttpURLConnection)
+
                     conn.requestMethod = "POST"
-                    conn.connectTimeout = 15000
+                    conn.connectTimeout = 20000
                     conn.readTimeout = 120000
                     conn.doOutput = true
-                    conn.setRequestProperty("Content-Type", "application/json")
+
+                    conn.setRequestProperty(
+                        "Content-Type", "application/json"
+                    )
+
                     val body = JSONObject()
-                        .put("messages", org.json.JSONArray()
-                            .put(JSONObject().put("role", "system").put("content", "آپ MRM AI ہیں۔ ہمیشہ آسان اور صاف پاکستانی اردو میں جواب دیں۔"))
-                            .put(JSONObject().put("role", "user").put("content", message)))
-                        .put("temperature", 0.7)
-                        .put("max_tokens", 500)
-                    OutputStreamWriter(conn.outputStream, Charsets.UTF_8).use { it.write(body.toString()) }
-                    val response = conn.inputStream.bufferedReader().use { it.readText() }
-                    answer = JSONObject(response).getJSONArray("choices").getJSONObject(0)
-                        .getJSONObject("message").getString("content")
-                    conn.disconnect()
-                } catch (_: Exception) { }
+                        .put("message", message)
+
+                    conn.outputStream.use {
+                        it.write(body.toString().toByteArray(Charsets.UTF_8))
+                    }
+
+                    val status = conn.responseCode
+
+                    val stream = if (status in 200..299) {
+                        conn.inputStream
+                    } else {
+                        conn.errorStream
+                    }
+
+                    val response = stream?.bufferedReader(
+                        Charsets.UTF_8
+                    )?.use { it.readText() } ?: ""
+
+                    val json = JSONObject(response)
+
+                    answer = if (status in 200..299) {
+                        json.optString(
+                            "response",
+                            "AI کا جواب موصول نہیں ہوا۔"
+                        )
+                    } else {
+                        json.optString(
+                            "error",
+                            "Cloudflare Error: $status"
+                        )
+                    }
+
+                } catch (e: Exception) {
+                    answer = "Connection Error: ${e.message}"
+                } finally {
+                    conn?.disconnect()
+                }
+
                 val safe = JSONObject.quote(answer)
-                main.post { web.evaluateJavascript("showAnswer($safe)", null) }
+
+                main.post {
+                    web.evaluateJavascript(
+                        "showAnswer($safe)", null
+                    )
+                }
             }
         }
     }
