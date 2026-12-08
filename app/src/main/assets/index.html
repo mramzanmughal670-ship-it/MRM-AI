@@ -203,6 +203,99 @@ button:focus-visible,input:focus-visible {
  }
 }
 
+
+/* MRM RED WARNING CYBER UI 3.2 */
+:root {
+ --bg:#050506;
+ --panel:#101012;
+ --panel2:#191416;
+ --text:#f5eeee;
+ --muted:#a99a9b;
+ --line:#3b191d;
+ --accent:#ff2638;
+ --hover:#251014;
+ --user:#1c0b0e;
+ --bot:transparent;
+}
+body,body.light {
+ background:#050506 !important;
+ color:#f5eeee !important;
+}
+body.light {
+ --bg:#050506;
+ --panel:#101012;
+ --panel2:#191416;
+ --text:#f5eeee;
+ --muted:#a99a9b;
+ --line:#3b191d;
+ --accent:#ff2638;
+ --hover:#251014;
+ --user:#1c0b0e;
+}
+.topbar,.drawer,.modal,.plus-menu {
+ background:#09090b !important;
+ border-color:#3b191d !important;
+}
+.logo,.welcome-logo {
+ color:#ff2638 !important;
+ border:1px solid #8f1825 !important;
+ background:linear-gradient(145deg,#21080d,#080809) !important;
+ box-shadow:0 0 18px #ff263833,inset 0 0 15px #ff263811 !important;
+}
+.brand-name {color:#fff !important;}
+.cloud-label,.server-status {color:#ff6571 !important;}
+.status-dot {
+ background:#ff2638 !important;
+ box-shadow:0 0 10px #ff2638 !important;
+}
+.composer {
+ background:#101012 !important;
+ border:1px solid #74202a !important;
+ box-shadow:0 0 20px #ff263815 !important;
+}
+.composer:focus-within {
+ border-color:#ff2638 !important;
+ box-shadow:0 0 22px #ff263833 !important;
+}
+.composer-btn {color:#ff5260 !important;}
+.composer-btn:hover,.modal button:hover,.plus-menu button:hover {
+ background:#351017 !important;
+ color:#fff !important;
+}
+button:focus-visible,input:focus-visible {
+ outline:2px solid #ff2638 !important;
+}
+.message.user .bubble {
+ background:#241014 !important;
+ border:1px solid #54202a !important;
+}
+.history-item:hover {background:#251014 !important;}
+.robot-hero {
+ display:block;
+ width:min(78vw,330px);
+ max-height:310px;
+ object-fit:contain;
+ margin:0 auto 12px;
+ filter:drop-shadow(0 0 22px #ff1e2d55);
+}
+.welcome {
+ width:100%;
+ padding:24px 16px;
+ text-align:center;
+}
+.welcome h1 {
+ color:#fff;
+ letter-spacing:1px;
+ text-shadow:0 0 18px #ff263833;
+}
+.welcome p {
+ color:#b9a7a9;
+}
+.welcome .welcome-logo {
+ display:none;
+}
+.suggestions {display:none !important;}
+
 </style>
 </head>
 <body>
@@ -254,12 +347,7 @@ button:focus-visible,input:focus-visible {
 <script>
 const chat=document.getElementById('chat');
 let chats=[],activeId=null,currentLang='en',lastAnswer='',selectedImage=null;
-const welcomeHTML=()=>`<section class="welcome"><div class="welcome-logo">MRM</div><h1>What can I help with?</h1><p>Ask anything. Create, learn, plan and explore with MRM AI.</p><div class="suggestions">
-<button class="suggestion" onclick="askSuggestion('Write a creative story with an interesting twist')"><span class="emoji">✍️</span><strong>Write a story</strong><small>Create something original</small></button>
-<button class="suggestion" onclick="askSuggestion('Give me a practical business idea')"><span class="emoji">✦</span><strong>Explore ideas</strong><small>Find your next big idea</small></button>
-<button class="suggestion" onclick="askSuggestion('Give me a YouTube documentary idea with a strong hook')"><span class="emoji">▣</span><strong>YouTube ideas</strong><small>Plan your next video</small></button>
-<button class="suggestion" onclick="askSuggestion('Teach me the basics of artificial intelligence')"><span class="emoji">⌘</span><strong>Learn AI</strong><small>Understand something new</small></button>
-</div></section>`;
+const welcomeHTML=()=>`<section class="welcome"><img class="robot-hero" src="images/mrm-robot.png" alt="MRM AI Cyber Robot"><h1>MRM AI</h1><p>YOUR PERSONAL AI ASSISTANT</p><p>SECURE CONNECTION · READY TO ASSIST</p></section>`;
 function loadChats(){try{chats=JSON.parse(localStorage.getItem('mrm-chats')||'[]');if(!Array.isArray(chats))chats=[]}catch(e){chats=[]}renderHistory()}
 function saveChats(){try{localStorage.setItem('mrm-chats',JSON.stringify(chats))}catch(e){}renderHistory()}
 function createChat(){const c={id:Date.now(),title:'New chat',messages:[]};chats.unshift(c);activeId=c.id;saveChats();renderChat()}
