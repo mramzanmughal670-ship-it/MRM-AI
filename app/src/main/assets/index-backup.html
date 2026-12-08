@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090b12">
+<title>MRM AI</title>
+
+<style>
+:root{
+ --bg:#090b12;
+ --panel:#111522;
+ --panel2:#181e2e;
+ --text:#f5f6ff;
+ --muted:#929bb0;
+ --border:rgba(255,255,255,.09);
+ --accent:#8b5cf6;
+ --accent2:#5b8cff;
+ --user:#34245c;
+ --bot:#171d2c;
+ --shadow:0 15px 45px rgba(0,0,0,.25);
+}
+body.light{
+ --bg:#f5f6fb;
+ --panel:#ffffff;
+ --panel2:#eef0f8;
+ --text:#171827;
+ --muted:#737b91;
+ --border:rgba(20,25,50,.11);
+ --user:#e8ddff;
+ --bot:#ffffff;
+ --shadow:0 12px 35px rgba(40,40,80,.08);
+}
+*{box-sizing:border-box}
+body{
+ margin:0;height:100dvh;overflow:hidden;
+ background:var(--bg);color:var(--text);
+ font-family:Arial,"Noto Nastaliq Urdu",sans-serif;
+ display:flex;flex-direction:column;
+ transition:background .25s,color .25s;
+}
+header{
+ height:70px;flex-shrink:0;
+ display:flex;align-items:center;justify-content:space-between;
+ padding:0 16px;background:var(--panel);
+ border-bottom:1px solid var(--border);
+}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{
+ width:43px;height:43px;border-radius:15px;
+ display:grid;place-items:center;
+ color:white;font-size:13px;font-weight:900;
+ background:linear-gradient(135deg,#9b5cff,#397cff);
+ box-shadow:0 5px 20px #7650e455;
+}
+.brand h1{font-size:19px;margin:0;font-weight:800;letter-spacing:.3px}
+.brand small{font-size:11px;color:var(--muted)}
+.actions{display:flex;gap:8px}
+.iconbtn{
+ width:40px;height:40px;border-radius:13px;
+ border:1px solid var(--border);
+ background:var(--panel2);color:var(--text);
+ font-size:19px;display:grid;place-items:center;
+}
+.iconbtn:active,.send:active{transform:scale(.94)}
+.chat{
+ flex:1;overflow-y:auto;min-height:0;
+ padding:20px 15px 24px;
+ display:flex;flex-direction:column;gap:15px;
+}
+.welcome{
+ margin:auto;text-align:center;width:100%;max-width:390px;
+ padding:25px 12px;
+}
+.orb{
+ width:85px;height:85px;border-radius:29px;
+ margin:0 auto 22px;
+ display:grid;place-items:center;
+ font-size:28px;font-weight:900;color:white;
+ background:linear-gradient(145deg,#a855f7,#477bff);
+ box-shadow:0 0 55px #8455ff44;
+}
+.welcome h2{font-size:26px;margin:0 0 10px}
+.welcome p{font-size:14px;color:var(--muted);line-height:1.9;margin:0 0 25px}
+.suggestions{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;
+}
+.suggestion{
+ text-align:right;padding:13px 12px;
+ border:1px solid var(--border);border-radius:15px;
+ background:var(--panel);color:var(--text);
+ font-size:12px;line-height:1.7;
+}
+.suggestion span{display:block;font-size:18px;margin-bottom:5px}
+.msg{
+ max-width:88%;padding:13px 15px;
+ border-radius:18px;line-height:1.9;
+ font-size:15px;white-space:pre-wrap;
+ overflow-wrap:anywhere;
+ box-shadow:var(--shadow);
+}
+.user{
+ align-self:flex-start;background:var(--user);
+ border:1px solid #9568ff33;border-bottom-left-radius:5px;
+}
+.bot{
+ align-self:flex-end;background:var(--bot);
+ border:1px solid var(--border);border-bottom-right-radius:5px;
+}
+.composer-area{
+ flex-shrink:0;padding:10px 13px 13px;
+ background:var(--panel);
+ border-top:1px solid var(--border);
+}
+#status{
+ text-align:center;font-size:11px;color:var(--muted);
+ margin:0 0 9px;
+}
+.status-dot{
+ display:inline-block;width:7px;height:7px;
+ border-radius:50%;background:#36d69a;margin-left:5px;
+}
+form{
+ display:flex;align-items:center;gap:9px;
+ max-width:760px;margin:auto;
+ padding:7px 8px 7px 7px;
+ border:1px solid var(--border);
+ background:var(--panel2);border-radius:19px;
+}
+input{
+ flex:1;min-width:0;border:0;outline:0;
+ background:transparent;color:var(--text);
+ padding:12px 8px;font-size:15px;
+}
+input::placeholder{color:var(--muted)}
+.send{
+ width:45px;height:45px;border:0;border-radius:15px;
+ color:white;font-size:20px;font-weight:bold;
+ background:linear-gradient(135deg,#9b5cff,#477bff);
+}
+.footer-note{
+ text-align:center;color:var(--muted);
+ font-size:10px;margin-top:8px;
+}
+button{cursor:pointer;font-family:inherit}
+@media(min-width:700px){
+ .chat{padding-left:10%;padding-right:10%}
+ .msg{max-width:75%}
+}
+</style>
+</head>
+
+<body>
+<header>
+ <div class="brand">
+  <div class="logo">MRM</div>
+  <div>
+   <h1>MRM AI</h1>
+   <small>Your Personal AI Assistant</small>
+  </div>
+ </div>
+ <div class="actions">
+  <button class="iconbtn" onclick="newChat()" title="New Chat">＋</button>
+  <button class="iconbtn" onclick="toggleTheme()" title="Change Theme" id="themeBtn">☀</button>
+ </div>
+</header>
+
+<main class="chat" id="chat">
+ <section class="welcome" id="welcome">
+  <div class="orb">MRM</div>
+  <h2>السلام علیکم!</h2>
+  <p>میں MRM AI ہوں، آپ کا ذاتی AI اسسٹنٹ۔<br>آج میں آپ کی کیا مدد کر سکتا ہوں؟</p>
+  <div class="suggestions">
+   <button class="suggestion" onclick="askSuggestion('مجھے ایک دلچسپ کہانی لکھ کر دیں')">
+    <span>✍️</span>کہانی لکھیں
+   </button>
+   <button class="suggestion" onclick="askSuggestion('مجھے ایک نیا بزنس آئیڈیا بتائیں')">
+    <span>💡</span>بزنس آئیڈیا
+   </button>
+   <button class="suggestion" onclick="askSuggestion('مجھے یوٹیوب ڈاکیومنٹری کا آئیڈیا دیں')">
+    <span>🎬</span>یوٹیوب آئیڈیا
+   </button>
+   <button class="suggestion" onclick="askSuggestion('مجھے مصنوعی ذہانت سمجھائیں')">
+    <span>🤖</span>AI سیکھیں
+   </button>
+  </div>
+ </section>
+</main>
+
+<div class="composer-area">
+ <div id="status"><span class="status-dot"></span>MRM AI Cloud Server</div>
+ <form onsubmit="sendMessage(event)">
+  <input id="prompt" placeholder="اپنا پیغام لکھیں..." autocomplete="off">
+  <button class="send" type="submit">➤</button>
+ </form>
+ <div class="footer-note">MRM AI • Your Personal AI Assistant</div>
+</div>
+
+<script>
+const chat=document.getElementById('chat');
+
+function add(text,cls){
+ const d=document.createElement('div');
+ d.className='msg '+cls;
+ d.textContent=text;
+ chat.appendChild(d);
+ chat.scrollTop=chat.scrollHeight;
+ return d;
+}
+
+function sendMessage(e){
+ e.preventDefault();
+ const el=document.getElementById('prompt');
+ const q=el.value.trim();
+ if(!q)return;
+
+ document.getElementById('welcome')?.remove();
+ add(q,'user');
+ el.value='';
+
+ const pending=add('سوچ رہا ہوں...','bot');
+ pending.id='pending';
+
+ if(window.MRM){
+  try{window.MRM.ask(q);}
+  catch(err){showAnswer('کنکشن میں مسئلہ پیش آیا۔ دوبارہ کوشش کریں۔');}
+ }else{
+  showAnswer('AI کنکشن دستیاب نہیں۔');
+ }
+}
+
+function showAnswer(answer){
+ document.getElementById('pending')?.remove();
+ add(answer,'bot');
+}
+
+function askSuggestion(text){
+ document.getElementById('prompt').value=text;
+ document.querySelector('form').requestSubmit();
+}
+
+function newChat(){
+ chat.innerHTML=`
+ <section class="welcome" id="welcome">
+  <div class="orb">MRM</div>
+  <h2>السلام علیکم!</h2>
+  <p>میں MRM AI ہوں، آپ کا ذاتی AI اسسٹنٹ۔<br>آج میں آپ کی کیا مدد کر سکتا ہوں؟</p>
+  <div class="suggestions">
+   <button class="suggestion" onclick="askSuggestion('مجھے ایک دلچسپ کہانی لکھ کر دیں')"><span>✍️</span>کہانی لکھیں</button>
+   <button class="suggestion" onclick="askSuggestion('مجھے ایک نیا بزنس آئیڈیا بتائیں')"><span>💡</span>بزنس آئیڈیا</button>
+   <button class="suggestion" onclick="askSuggestion('مجھے یوٹیوب ڈاکیومنٹری کا آئیڈیا دیں')"><span>🎬</span>یوٹیوب آئیڈیا</button>
+   <button class="suggestion" onclick="askSuggestion('مجھے مصنوعی ذہانت سمجھائیں')"><span>🤖</span>AI سیکھیں</button>
+  </div>
+ </section>`;
+}
+
+function toggleTheme(){
+ document.body.classList.toggle('light');
+ const light=document.body.classList.contains('light');
+ document.getElementById('themeBtn').textContent=light?'☾':'☀';
+ document.querySelector('meta[name="theme-color"]').content=light?'#f5f6fb':'#090b12';
+ try{localStorage.setItem('mrm-theme',light?'light':'dark');}catch(e){}
+}
+
+try{
+ if(localStorage.getItem('mrm-theme')==='light'){
+  document.body.classList.add('light');
+  document.getElementById('themeBtn').textContent='☾';
+ }
+}catch(e){}
+</script>
+</body>
+</html>
