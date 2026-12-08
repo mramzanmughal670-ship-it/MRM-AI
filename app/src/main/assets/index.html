@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<meta name="theme-color" content="#212121">
+<meta name="theme-color" content="#070B16">
 <title>MRM AI</title>
 <style>
 :root{color-scheme:dark;--bg:#212121;--panel:#2f2f2f;--panel2:#3a3a3a;--text:#ececec;--muted:#a0a0a0;--line:#414141;--accent:#e34b4b;--hover:#393939;--user:#303030;--bot:transparent}
@@ -31,6 +31,178 @@ button,input{font:inherit}button{color:inherit;cursor:pointer}button:focus-visib
 .drawer-bg,.overlay{position:fixed;inset:0;background:#0009;z-index:10;display:none}.drawer-bg.open,.overlay.open{display:block}.drawer{position:absolute;top:0;bottom:0;left:0;width:min(310px,86vw);padding:16px;background:var(--panel);display:flex;flex-direction:column}.drawer-head{display:flex;align-items:center;justify-content:space-between;font-weight:650}.new-chat{width:100%;border:1px solid var(--line);border-radius:12px;background:transparent;text-align:left;padding:12px;margin:18px 0 15px;font-size:13px}.section-label{font-size:10px;color:var(--muted);margin:4px 0 9px}#history{overflow:auto;flex:1}.history-item{display:flex;align-items:center;gap:6px;padding:10px;border-radius:10px;margin-bottom:4px}.history-item:hover{background:var(--hover)}.history-name{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px}.history-item button{border:0;background:transparent;color:var(--muted);padding:4px}.drawer-bottom{border-top:1px solid var(--line);padding-top:9px}.drawer-bottom button{width:100%;padding:11px;text-align:left;border:0;background:transparent;border-radius:9px;font-size:12px}.drawer-bottom button:hover{background:var(--hover)}
 .overlay{z-index:20;display:none;align-items:center;justify-content:center;padding:18px}.overlay.open{display:flex}.modal{width:100%;max-width:370px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}.modal h3{font-size:17px;margin:0 0 16px}.modal p{font-size:12px;color:var(--muted);margin:14px 0 7px}.modal button{border:1px solid var(--line);background:var(--panel2);padding:9px 12px;border-radius:10px;margin:3px;font-size:12px}.modal .close{float:right}.modal .wide{width:100%;margin:5px 0;text-align:left}.preview-row{display:none;max-width:780px;margin:0 auto 7px;align-items:center;gap:8px}.preview-row.show{display:flex}.preview-row img{width:48px;height:48px;object-fit:cover;border-radius:9px}.preview-row span{font-size:11px;color:var(--muted);flex:1}.preview-row button{border:0;background:transparent;color:var(--muted);font-size:18px}
 @media(max-width:380px){.topbar{padding:0 9px}.composer-wrap{padding-left:8px;padding-right:8px}.composer{gap:0;padding:5px}.composer-btn{flex-basis:32px;width:32px}.welcome h1{font-size:24px}.suggestion{padding:10px;min-height:80px}.bubble{max-width:92%}}
+
+/* MRM FUTURISTIC BLUE UI 3.1 */
+:root {
+ --bg:#070B16;
+ --panel:#0D1425;
+ --panel2:#121D33;
+ --text:#EAF4FF;
+ --muted:#8B9DB8;
+ --line:#1D3557;
+ --accent:#168BFF;
+ --hover:#142B49;
+ --user:#102746;
+ --bot:transparent;
+ color-scheme:dark;
+}
+body {
+ background:
+ radial-gradient(ellipse at 50% 0%,#102C50 0%,transparent 48%),
+ #070B16;
+}
+body.light {
+ --bg:#F3F8FF;
+ --panel:#FFFFFF;
+ --panel2:#EAF2FF;
+ --text:#10213A;
+ --muted:#60738F;
+ --line:#C9DDF7;
+ --accent:#087CF0;
+ --hover:#E1EEFF;
+ --user:#DDEBFF;
+ --bot:transparent;
+ color-scheme:light;
+}
+.topbar {
+ background:rgba(9,16,31,.96);
+ border-bottom:1px solid #174477;
+ box-shadow:0 4px 25px #007BFF12;
+}
+body.light .topbar {background:#FFFFFF;}
+.logo,.welcome-logo {
+ background:linear-gradient(145deg,#43C8FF,#0866F5 55%,#1737B9);
+ border:1px solid #66C8FF88;
+ box-shadow:0 0 20px #168BFF55,0 0 38px #168BFF20;
+ color:white;
+}
+.brand-name {color:#F0F7FF;}
+body.light .brand-name {color:#10213A;}
+.cloud-label {color:#64B9FF;}
+.icon-btn {border:1px solid transparent;}
+.icon-btn:hover,.icon-btn:active {
+ background:#12315A;
+ color:#65C5FF;
+ border-color:#1764A8;
+}
+.welcome-logo {
+ width:76px;
+ height:76px;
+ border-radius:25px;
+ font-size:20px;
+ letter-spacing:1px;
+}
+.welcome h1 {
+ background:linear-gradient(90deg,#F3FAFF,#63C5FF,#398CFF);
+ -webkit-background-clip:text;
+ background-clip:text;
+ color:transparent;
+}
+body.light .welcome h1 {
+ background:none;
+ color:#123B70;
+}
+.welcome p {line-height:1.9;}
+.suggestion {
+ background:linear-gradient(145deg,#101C31,#0A1222);
+ border-color:#1B3C64;
+ box-shadow:0 5px 18px #0002;
+}
+body.light .suggestion {
+ background:linear-gradient(145deg,#FFFFFF,#EDF5FF);
+}
+.suggestion:active,.suggestion:hover {
+ border-color:#168BFF;
+ background:#102A4B;
+ box-shadow:0 0 18px #168BFF25;
+}
+.suggestion .emoji {color:#55BFFF;}
+.suggestion strong {color:var(--text);}
+.bubble {
+ border-radius:18px;
+}
+.user .bubble {
+ background:linear-gradient(135deg,#102A4A,#10203A);
+ border:1px solid #24568A;
+ border-bottom-right-radius:5px;
+}
+body.light .user .bubble {
+ background:#DDEBFF;
+ border-color:#A9CCF8;
+}
+.assistant .bubble {line-height:1.9;}
+.message-tools button:hover {color:#46B5FF;}
+.composer {
+ background:linear-gradient(145deg,#111E33,#0C1527);
+ border:1px solid #28517C;
+ box-shadow:0 0 22px #087BFF15,0 8px 30px #0004;
+}
+body.light .composer {
+ background:#FFFFFF;
+ border-color:#A9CFFA;
+}
+.composer:focus-within {
+ border-color:#168BFF;
+ box-shadow:0 0 0 2px #168BFF20,0 0 24px #168BFF25;
+}
+.composer-btn:active,.composer-btn:hover {
+ color:#55BDFF;
+ background:#15345A;
+}
+#prompt::placeholder {color:#8299B8;}
+.footer {color:#6D91BA;letter-spacing:1px;}
+.status-dot {
+ background:#26C6FF;
+ box-shadow:0 0 10px #26C6FF;
+}
+.drawer {
+ background:#0C1629;
+ border-right:1px solid #204A78;
+}
+body.light .drawer {background:#FFFFFF;}
+.new-chat {
+ border-color:#28629A;
+ color:#62BDFF;
+}
+.new-chat:hover,.history-item:hover {
+ background:#142D4D;
+}
+body.light .history-item:hover {background:#EAF3FF;}
+.drawer-bottom {border-color:var(--line);}
+.modal {
+ background:#0D192D;
+ border-color:#24517E;
+ box-shadow:0 15px 55px #0008,0 0 25px #087BFF12;
+}
+body.light .modal {background:#FFFFFF;}
+.modal button {
+ border-color:#28517C;
+ color:var(--text);
+}
+.modal button:hover {
+ border-color:#168BFF;
+ background:#14345A;
+}
+body.light .modal button:hover {background:#E5F1FF;}
+.plus-menu {
+ background:#101D32;
+ border-color:#28517C;
+}
+body.light .plus-menu {background:#FFFFFF;}
+.plus-menu button:hover {background:#17365B;}
+button:focus-visible,input:focus-visible {
+ outline:2px solid #35B7FF;
+ outline-offset:3px;
+}
+@media(prefers-reduced-motion:no-preference) {
+ .logo,.welcome-logo,.suggestion,.composer {
+  transition:all .2s ease;
+ }
+ .logo:hover,.welcome-logo:hover {
+  box-shadow:0 0 25px #168BFF88,0 0 45px #168BFF35;
+ }
+}
+
 </style>
 </head>
 <body>
